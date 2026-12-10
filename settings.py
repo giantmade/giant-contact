@@ -1,4 +1,3 @@
-
 SECRET_KEY = "giant-contact"
 
 
@@ -15,6 +14,8 @@ INSTALLED_APPS = [
     "treebeard",
     "menus",
     "sekizai",
+    "easy_thumbnails",
+    "filer",
     "djangocms_admin_style",
     "django.contrib.admin",
     "django.contrib.auth",
@@ -48,10 +49,10 @@ MIDDLEWARE = [
 
 SITE_ID = 1
 
-LANGUAGE_CODE = 'en-gb'
+LANGUAGE_CODE = "en-gb"
 
 LANGUAGES = [
-    ('en-gb', 'English'),
+    ("en-gb", "English"),
 ]
 
 ROOT_URLCONF = "contact.tests.urls"

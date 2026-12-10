@@ -1,8 +1,5 @@
-import pytest
 from django.core.mail import EmailMultiAlternatives
-from contact.models import Enquiry
-
-from . import conftest
+import pytest
 
 
 class TestEnquiry:
@@ -26,7 +23,9 @@ class TestEnquiry:
 
         send_mock = mocker.Mock()
         mocker.patch.object(
-            EmailMultiAlternatives, "send", send_mock,
+            EmailMultiAlternatives,
+            "send",
+            send_mock,
         )
 
         enquiry_instance.send_email()

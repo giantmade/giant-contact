@@ -1,9 +1,6 @@
-import pytest
 from django.urls import reverse
 
-from contact import models, views
-
-from . import conftest
+from contact import views
 
 
 class TestFormView:

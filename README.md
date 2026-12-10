@@ -67,3 +67,44 @@ will package the project up for you into a way that can be published.
     $ `uv publish`
 
 will publish the package to PyPi. You will need to enter the username and password for the account which can be found in the company password manager
+
+## Pre-commit Hooks
+---
+
+This project uses [prek](https://github.com/j178/prek) (a Rust-based pre-commit framework) to automatically check and format code before commits. The hooks are configured in `.pre-commit-config.yaml`.
+
+### Setup
+If you have `uv` installed (recommended) you can install `prek` with:
+
+    $ uv tool install prek
+
+Install the pre-commit hooks locally with:
+
+    $ prek install
+
+This will set up the git pre-commit hook that runs automatically when you commit.
+
+### What Gets Checked
+
+On every commit, the following checks run automatically:
+- **ruff-check**: Lints Python code and auto-fixes issues where possible
+- **ruff-format**: Formats Python code according to project standards
+- **djade**: Validates Django template syntax
+
+### Working with Pre-commit
+
+When you run `git commit`, the hooks will:
+1. Check all staged Python files for linting issues
+2. Automatically format code according to project standards
+3. Validate Django templates
+
+If files are reformatted, the commit will be aborted and you'll need to:
+1. Review the changes made by the formatter
+2. Stage the formatted files: `git add`
+3. Commit again
+
+### Manual Formatting
+
+To manually run the formatters without committing:
+
+    $ prek run --all-files

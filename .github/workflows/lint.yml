@@ -1,16 +1,10 @@
 ---
-name: Lint & Autolint
-
-on:
-  pull_request:
-    branches: 
-     - main
-     - develop
+name: Lint
+on: [ pull_request ]
 
 jobs:
-  lint-and-autolint:
-    name: Isort, Flake8 & Black
-    uses: giantmade/github-actions/.github/workflows/lint.yml@main
-    secrets: inherit
-    with:
-      python-version: "3.9.x"
+  ruff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/ruff-action@v3

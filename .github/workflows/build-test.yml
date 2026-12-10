@@ -10,4 +10,17 @@ on:
 jobs:
   build-and-test:
     name: Build & Run Pytest
-    uses: giantmade/github-actions/.github/workflows/build-test.yml@main
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Run tests
+        run: uv run pytest
+
+      - name: Build package
+        run: uv build

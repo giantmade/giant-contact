@@ -1,9 +1,8 @@
 from django.conf import settings
 from django.contrib import admin
+from mixins.admin import CSVAdminMixin
 
 from . import models
-
-from mixins.admin import CSVAdminMixin
 
 
 @admin.register(models.Enquiry)
@@ -13,7 +12,9 @@ class EnquiryAdmin(CSVAdminMixin):
     """
 
     list_display = getattr(
-        settings, "CONTACT_ADMIN_LIST_DISPLAY", ["name", "email", "created_at"],
+        settings,
+        "CONTACT_ADMIN_LIST_DISPLAY",
+        ["name", "email", "created_at"],
     )
 
     fieldsets = getattr(
@@ -35,7 +36,10 @@ class EnquiryAdmin(CSVAdminMixin):
                     ]
                 },
             ),
-            ("Metadata", {"fields": ["created_at", "updated_at"]},),
+            (
+                "Metadata",
+                {"fields": ["created_at", "updated_at"]},
+            ),
         ),
     )
 

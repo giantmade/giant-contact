@@ -1,9 +1,7 @@
-from contact.tests.conftest import enquiry_instance
-import pytest
 from django.core.mail import EmailMessage
+import pytest
 
 from contact import forms, models
-from . import conftest
 
 
 @pytest.mark.django_db
@@ -39,7 +37,9 @@ class TestSignupForm:
 
         send_mock = mocker.Mock()
         mocker.patch.object(
-            EmailMessage, "send", send_mock,
+            EmailMessage,
+            "send",
+            send_mock,
         )
         form = forms.EnquiryForm(instance=enquiry_instance)
 

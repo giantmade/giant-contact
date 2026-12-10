@@ -1,4 +1,3 @@
-import pytest
 from contact.cms_apps import ContactApp
 
 

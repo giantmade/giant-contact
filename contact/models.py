@@ -4,7 +4,6 @@ from django.core.mail import EmailMultiAlternatives
 from django.db import models
 from django.template.loader import render_to_string
 from django.urls import reverse, reverse_lazy
-
 from mixins.models import TimestampMixin
 
 
@@ -20,7 +19,9 @@ class Enquiry(TimestampMixin):
     phone_number = models.CharField(max_length=255, blank=True)
     subject = models.CharField(max_length=255, blank=True)
     message = models.TextField()
-    accepted_terms = models.BooleanField(null=True)  # Using null here as some projects won't be using this field
+    accepted_terms = models.BooleanField(
+        null=True
+    )  # Using null here as some projects won't be using this field
 
     class Meta:
         ordering = ["-created_at", "name"]
@@ -60,17 +61,13 @@ class Enquiry(TimestampMixin):
 
         # Build HTML representation.
         html_result = render_to_string(
-            getattr(
-                settings, "CONTACT_EMAIL_TEMPLATE_HTML", "contact/email/message.html"
-            ),
+            getattr(settings, "CONTACT_EMAIL_TEMPLATE_HTML", "contact/email/message.html"),
             context={"obj": self},
         )
 
         # Build text representation.
         txt_result = render_to_string(
-            getattr(
-                settings, "CONTACT_EMAIL_TEMPLATE_TXT", "contact/email/message.txt"
-            ),
+            getattr(settings, "CONTACT_EMAIL_TEMPLATE_TXT", "contact/email/message.txt"),
             context={"obj": self},
         )
 
@@ -91,9 +88,7 @@ class Enquiry(TimestampMixin):
         Return the absolute URL
         """
 
-        return reverse_lazy(
-            getattr(settings, "CONTACT_ABSOLUTE_URL", "contact:contact-us")
-        )
+        return reverse_lazy(getattr(settings, "CONTACT_ABSOLUTE_URL", "contact:contact-us"))
 
     @property
     def admin_url(self):

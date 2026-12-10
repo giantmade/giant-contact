@@ -14,6 +14,8 @@ INSTALLED_APPS = [
     "treebeard",
     "menus",
     "sekizai",
+    "easy_thumbnails",
+    "filer",
     "djangocms_admin_style",
     "django.contrib.admin",
     "django.contrib.auth",

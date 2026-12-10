@@ -36,11 +36,12 @@ dev = [
     "pytest>=7,<8",
     "django>=3,<4",
     "django-cms>=3,<4",
-    "black>=22,<23",
     "pytest-django>=3,<4",
     "pytest-cov>=4,<5",
     "pytest-mock>=3,<4",
     "six>=1,<2",
+    "ruff>=0.17.6",
+    "djade>=1.6.0",
 ]
 
 [[tool.uv.index]]
@@ -62,3 +63,45 @@ include = [
     "LICENSE",
     "README.md",
 ]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "settings"
+python_files = [
+    "tests.py",
+    "test_*.py",
+    "*_tests.py",
+]
+addopts = [
+    "--cov=contact/",
+    "--cov-report=term-missing:skip-covered",
+    "--cov-report=xml:test-reports/coverage.xml",
+    "--no-cov-on-fail",
+    "--tb=native",
+    "--reuse-db",
+]
+markers = [
+    "integration: tests an integration",
+]
+
+[tool.coverage.run]
+omit = [
+    "contact/migrations/*",
+]
+source = [
+    "contact/",
+]
+
+[tool.ruff]
+line-length = 99
+target-version = "py39"
+exclude = ["migrations"]
+
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+fixable = ["ALL"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+force-sort-within-sections = true
